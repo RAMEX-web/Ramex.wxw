@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RAMEX | Құрылыс қоспалары</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;800&display=swap" rel="stylesheet">
+
+    <style>
+        /* НЕГІЗГІ СТИЛЬДЕР */
+        * { margin: 0; padding: 0; box-sizing: border-box; scroll-behavior: smooth; }
+        body { font-family: 'Montserrat', sans-serif; background: #ffffff; color: #222; overflow-x: hidden; }
+
+        /* HEADER */
+        header {
+            position: fixed; width: 100%; background: #0A1F3D;
+            padding: 10px 60px; display: flex; justify-content: space-between;
+            align-items: center; box-shadow: 0 2px 10px rgba(0,0,0,0.05); z-index: 1000;
+        }
+        .logo img { height: 70px; }
+        nav a { text-decoration: none; color: white; margin-left: 30px; font-weight: 600; transition: 0.3s; }
+        nav a:hover { color: #B99255; }
+
+        /* HERO */
+        .hero {
+            height: 100vh;
+            background: linear-gradient(rgba(10,31,61,0.75), rgba(10,31,61,0.75)),
+                        url('https://avatars.mds.yandex.net/i?id=c80cef9a1baf1fd370024433752cfb222584526e-5524638-images-thumbs&n=13') center/cover no-repeat;
+            display: flex; flex-direction: column; justify-content: center; padding: 0 80px; color: white;
+        }
+        .hero h1 { font-size: 50px; font-weight: 800; margin-bottom: 20px; max-width: 800px; }
+        .hero p { font-size: 20px; margin-bottom: 30px; }
+
+        .btn {
+            background: #B99255; padding: 15px 35px; color: white;
+            text-decoration: none; font-weight: 600; width: fit-content;
+            transition: 0.3s; border: none; cursor: pointer; display: inline-block;
+        }
+        .btn:hover { background: #9e7d45; transform: scale(1.05); }
+
+        /* SECTION ГРАФИКАСЫ */
+        .section { padding: 100px 80px; }
+        .section h2 { font-size: 36px; margin-bottom: 40px; font-weight: 800; text-align: center; }
+        .gray { background: #f9f9f9; }
+
+        /* ӨНІМДЕР (CARD + ACCORDION) */
+        .products { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 30px; }
+        .card { 
+            background: white; padding: 25px; border-radius: 12px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.05); text-align: center; 
+            transition: 0.3s; display: flex; flex-direction: column;
+        }
+        .card img { width: 100%; height: 220px; object-fit: contain; margin-bottom: 15px; }
+        .card h3 { font-size: 20px; margin-bottom: 5px; color: #0A1F3D; }
+        .card .subtitle { font-size: 14px; color: #666; margin-bottom: 15px; }
+
+        /* АККОРДЕОН СТИЛІ */
+        .acc-item { border-top: 1px solid #eee; margin-top: auto; }
+        .acc-btn {
+            width: 100%; background: none; border: none; padding: 15px 0;
+            display: flex; justify-content: space-between; align-items: center;
+            font-family: 'Montserrat', sans-serif; font-weight: 600; 
+            color: #B99255; cursor: pointer; font-size: 14px;
+        }
+        .arrow { transition: 0.3s; font-size: 12px; }
+        .acc-content { 
+            max-height: 0; overflow: hidden; transition: 0.4s ease-out; 
+            text-align: left; background: #fffcf5; border-radius: 8px;
+        }
+        .acc-content p { padding: 15px; font-size: 13px; line-height: 1.5; color: #444; }
+        .active .arrow { transform: rotate(180deg); }
+
+        /* МОДАЛЬДІ ТЕРЕЗЕ (GLASS MORPHISM) */
+        .glass-modal {
+            display: none; position: fixed; z-index: 9999; left: 0; top: 0;
+            width: 100%; height: 100%; background: rgba(0, 0, 0, 0.7);
+            backdrop-filter: blur(8px); animation: fadeIn 0.3s ease;
+        }
+        .modal-content {
+            background: #fff; margin: 10vh auto; padding: 40px;
+            width: 90%; max-width: 400px; border-radius: 24px;
+            position: relative; box-shadow: 0 25px 50px rgba(0,0,0,0.2); text-align: center;
+        }
+        .close-x { position: absolute; right: 20px; top: 15px; font-size: 30px; cursor: pointer; color: #ccc; }
+        .input-group { position: relative; margin-bottom: 20px; text-align: left; }
+        .input-group input {
+            width: 100%; padding: 15px; border: 2px solid #eee; border-radius: 12px;
+            outline: none; font-size: 16px; transition: 0.3s;
+        }
+        .input-group input:focus { border-color: #B99255; }
+        .whatsapp-btn {
+            width: 100%; background: #25d366; color: #fff; padding: 15px;
+            border: none; border-radius: 12px; font-size: 16px; font-weight: bold;
+            cursor: pointer; transition: 0.3s;
+        }
+        .whatsapp-btn:hover { background: #20b358; transform: translateY(-2px); }
+
+        /* FOOTER */
+        footer { background: #0A1F3D; color: white; padding: 60px 80px; text-align: center; }
+        
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+
+        /* Мобильді бейімдеу */
+        @media (max-width: 768px) {
+            header { padding: 15px 20px; }
+            .hero { padding: 0 20px; }
+            .hero h1 { font-size: 32px; }
+            .section { padding: 60px 20px; }
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo"><img src="images/ramex_logo.jpeg" alt="RAMEX"></div>
+    <nav>
+        <a href="#home">Басты бет</a>
+        <a href="https://ramex-web.github.io/RAMEX.web/">Компания</a> 
+        <a href="#products">Өнімдер</a>
+        <a href="#contact">Байланыс</a>
+    </nav>
+</header>
+
+<section class="hero" id="home">
+    <h1>Сенімді құрылыс шешімдері</h1>
+    <p>7 жыл нарықта • Қазақстандық өндіріс • Жоғары сапа</p>
+    <button onclick="openModal()" class="btn">КОММЕРЦИЯЛЫҚ ҰСЫНЫС АЛУ</button>
+</section>
+
+<section class="section gray" id="products">
+    <h2>Желімдер мен құрғақ қоспалар</h2>
+    <div class="products" style="margin-bottom: 80px;">
+
+        <div class="card">
+            <img src="images/ramex_st10.jpeg" alt="ST 10">
+            <h3>Ramex ST10</h3>
+            <p class="subtitle">Плитка желімі</p>
+            <div class="acc-item">
+                <button class="acc-btn" onclick="toggleAcc(this)">Сипаттамасы <span class="arrow">▼</span></button>
+                <div class="acc-content"><p>Керамикалық плиткаларды ішкі беттерге жабыстыруға арналған үнемді желім. Қолдануда өте иілгіш.</p></div>
+            </div>
+        </div>
+
+        <div class="card">
+            <img src="images/ramex_rm180.jpeg" alt="RM 180">
+            <h3>Ramex RM180</h3>
+            <p class="subtitle">Цементтік қоспа</p>
+            <div class="acc-item">
+                <button class="acc-btn" onclick="toggleAcc(this)">Сипаттамасы <span class="arrow">▼</span></button>
+                <div class="acc-content"><p>Ішкі және сыртқы жұмыстарға арналған цемент негізіндегі әмбебап қоспа.</p></div>
+            </div>
+        </div>
+
+        <div class="card">
+            <img src="images/ramex_rm190.jpeg" alt="RM 190">
+            <h3>Ramex RM190</h3>
+            <p class="subtitle">Жылу оқшаулағыш желім</p>
+            <div class="acc-item">
+                <button class="acc-btn" onclick="toggleAcc(this)">Сипаттамасы <span class="arrow">▼</span></button>
+                <div class="acc-content"><p>Жылу оқшаулағыш плиталарды желімдеуге және арматуралаушы қабат жасауға арналған.</p></div>
+            </div>
+        </div>
+
+        <div class="card">
+            <img src="images/ramex_sd35.jpeg" alt="SD 35">
+            <h3>Ramex SD35</h3>
+            <p class="subtitle">Декоративті сылақ (Короед)</p>
+            <div class="acc-item">
+                <button class="acc-btn" onclick="toggleAcc(this)">Сипаттамасы <span class="arrow">▼</span></button>
+                <div class="acc-content">
+                    <p>Фасадтық декоративті сылақ. Жаңбырға, күнге төзімді. Ғимаратқа әдемі эстетикалық көрініс береді.</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="card">
+            <img src="images/RAMEX-LF-74.jpeg" alt="LF 74">
+            <h3>Ramex LF 74</h3>
+            <p class="subtitle">Өздігінен тегістелетін еден</p>
+            <div class="acc-item">
+                <button class="acc-btn" onclick="toggleAcc(this)">Сипаттамасы <span class="arrow">▼</span></button>
+                <div class="acc-content"><p>Еден бетін мінсіз тегістеуге арналған құймалы қоспа.</p></div>
+            </div>
+        </div>
+
+        <div class="card">
+            <img src="images/RAMEX-GL-90.jpeg" alt="GL 90">
+            <h3>Ramex GL 90</h3>
+            <p class="subtitle">Гипс қатырма жіктеріне арналған сылақ</p>
+            <div class="acc-item">
+                <button class="acc-btn" onclick="toggleAcc(this)">Сипаттамасы <span class="arrow">▼</span></button>
+                <div class="acc-content"><p>Гипсокартон жіктерін сылауға арналған арнайы гипстік қоспа.</p></div>
+            </div>
+        </div>
+
+        <div class="card">
+            <img src="images/ct-20-block.jpeg" alt="CT 20">
+            <h3>Ramex CT 20 block</h3>
+            <p class="subtitle">Блоктарға арналған желім</p>
+            <div class="acc-item">
+                <button class="acc-btn" onclick="toggleAcc(this)">Сипаттамасы <span class="arrow">▼</span></button>
+                <div class="acc-content"><p>Газоблок және пеноблоктарды қалауға арналған арнайы желім.</p></div>
+            </div>
+        </div>
+
+        <div class="card">
+            <img src="images/RAMEX-GP-4.jpeg" alt="GP 4">
+            <h3>Ramex GP 4</h3>
+            <p class="subtitle">Гипстік 2в1 әмбебап сылақ</p>
+            <div class="acc-item">
+                <button class="acc-btn" onclick="toggleAcc(this)">Сипаттамасы <span class="arrow">▼</span></button>
+                <div class="acc-content"><p>Ішкі жұмыстарға арналған гипстік әмбебап сылақ.</p></div>
+            </div>
+        </div>
+
+        <div class="card">
+            <img src="images/sd-125.jpeg" alt="SD 125">
+            <h3>Ramex SD 125</h3>
+            <p class="subtitle">Фактуралы сәндік сылақ</p>
+            <div class="acc-item">
+                <button class="acc-btn" onclick="toggleAcc(this)">Сипаттамасы <span class="arrow">▼</span></button>
+                <div class="acc-content"><p>Бетон, цемент және гипстік беттерге арналған текстуралы жабын.</p></div>
+            </div>
+        </div>
+
+    </div>
+
+    <h2>Бояулар</h2>
+    <div class="products">
+        <div class="card">
+            <img src="images/Kraska_1.jpeg" alt="Interior">
+            <h3>RAMEX INTERIOR</h3>
+            <p class="subtitle">Интерьерлік акрилді бояу</p>
+            <div class="acc-item">
+                <button class="acc-btn" onclick="toggleAcc(this)">Сипаттамасы <span class="arrow">▼</span></button>
+                <div class="acc-content"><p>Ішкі жұмыстарға арналған жоғары сапалы акрилді бояу.</p></div>
+            </div>
+        </div>
+
+        <div class="card">
+            <img src="images/Kraska_2.jpeg" alt="Facade">
+            <h3>RAMEX FACADE</h3>
+            <p class="subtitle">Қасбеттік акрилді бояу</p>
+            <div class="acc-item">
+                <button class="acc-btn" onclick="toggleAcc(this)">Сипаттамасы <span class="arrow">▼</span></button>
+                <div class="acc-content"><p>Сыртқы қабырғаларға арналған атмосфераға төзімді бояу.</p></div>
+            </div>
+        </div>
+    </div>
+</section>
+
+    </div>
+</section>
+
+<div style="text-align: center; padding: 60px 20px; background: #fff;">
+    <button class="btn" style="background: #0A1F3D; border-radius: 50px;" onclick="openModal()">ЖЕКЕ ҰСЫНЫС АЛУ</button>
+</div>
+
+<div id="kpModal" class="glass-modal">
+    <div class="modal-content">
+        <span class="close-x" onclick="closeModal()">&times;</span>
+        <div style="margin-bottom: 25px;">
+            <h2 style="color: #0A1F3D; margin-bottom: 5px;">Сұраныс беру</h2>
+            <p style="color: #666; font-size: 14px;">WhatsApp-қа прайс-лист жібереміз</p>
+        </div>
+        <form id="offerForm">
+            <div class="input-group">
+                <input type="text" id="clientName" placeholder="Есіміңіз" required>
+            </div>
+            <div class="input-group">
+                <input type="tel" id="clientPhone" placeholder="+7 (7xx) xxx-xx-xx" required>
+            </div>
+            <button type="submit" class="whatsapp-btn">WhatsApp-қа жіберу</button>
+        </form>
+    </div>
+</div>
+
+<footer id="contact">
+    <h3>RAMEX Байланыс</h3>
+    <p style="margin-top: 15px;">Алматы қ., 2-шағын аудан, 28а</p>
+    <p>+7 702 000 4400</p>
+    <p>info@skramex.kz</p>
+    <p style="margin-top: 30px; font-size: 12px; opacity: 0.6;">© 2026 RAMEX. Барлық құқықтар қорғалған.</p>
+</footer>
+
+<script>
+    // АККОРДЕОН ФУНКЦИЯСЫ
+    function toggleAcc(btn) {
+        btn.classList.toggle("active");
+        var content = btn.nextElementSibling;
+        if (content.style.maxHeight) {
+            content.style.maxHeight = null;
+        } else {
+            content.style.maxHeight = content.scrollHeight + "px";
+        }
+    }
+
+    // МОДАЛЬДІ ТЕРЕЗЕ ФУНКЦИЯЛАРЫ
+    function openModal() {
+        document.getElementById("kpModal").style.display = "block";
+        document.body.style.overflow = "hidden"; // Артқы жақты жылжытпау
+    }
+
+    function closeModal() {
+        document.getElementById("kpModal").style.display = "none";
+        document.body.style.overflow = "auto";
+    }
+
+    // WHATSAPP ЖІБЕРУ ЛОГИКАСЫ
+    document.getElementById("offerForm").addEventListener("submit", function(e) {
+        e.preventDefault();
+        let name = document.getElementById("clientName").value;
+        let phone = document.getElementById("clientPhone").value;
+        let myNumber = "77020004400";
+        
+        let text = `Сәлеметсіз бе! Менің есімім ${name}. RAMEX өнімдері бойынша коммерциялық ұсыныс пен прайс-лист алғым келеді. Тел: ${phone}`;
+        let url = `https://wa.me/${myNumber}?text=${encodeURIComponent(text)}`;
+        
+        window.open(url, '_blank');
+        closeModal();
+    });
+
+    // Терезе сыртын басқанда жабылуы
+    window.onclick = function(event) {
+        let modal = document.getElementById("kpModal");
+        if (event.target == modal) {
+            closeModal();
+        }
+    }
+</script>
+
+</body>
+</html>

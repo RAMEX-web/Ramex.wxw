@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RAMEX | Құрылыс қоспалары</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;800&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background: #ffffff;
+            color: #222;
+        }
+
+        /* Header */
+        header {
+            position: fixed;
+            width: 100%;
+            background: #0A1F3D;
+            padding: 20px 60px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+            z-index: 1000;
+        }
+
+        .logo img {
+            height: 85px;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: white;
+            margin-left: 30px;
+            font-weight: 600;
+            transition: 0.3s;
+        }
+
+        nav a:hover {
+            color: #B99255;
+        }
+
+        /* Hero */
+        .hero {
+            height: 100vh;
+            background: linear-gradient(rgba(10,31,61,0.75), rgba(10,31,61,0.75)),
+                        url('https://avatars.mds.yandex.net/i?id=c80cef9a1baf1fd370024433752cfb222584526e-5524638-images-thumbs&n=13') center/cover no-repeat;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            padding: 0 80px;
+            color: white;
+        }
+
+        .hero h1 {
+            font-size: 60px;
+            font-weight: 800;
+            margin-bottom: 20px;
+            max-width: 800px;
+        }
+
+        .hero p {
+            font-size: 20px;
+            margin-bottom: 30px;
+        }
+
+        .btn {
+            background: #B99255;
+            padding: 15px 35px;
+            color: white;
+            text-decoration: none;
+            font-weight: 600;
+            width: fit-content;
+            transition: 0.3s;
+        }
+
+        .btn:hover {
+            background: #9e7d45;
+        }
+
+        /* Section */
+        .section {
+            padding: 120px 80px;
+        }
+
+        .section h2 {
+            font-size: 40px;
+            margin-bottom: 40px;
+            font-weight: 800;
+        }
+
+        .about-img {
+            width: 100%;
+            max-height: 500px;
+            object-fit: cover;
+            margin-top: 40px;
+            border-radius: 8px;
+        }
+
+        .gray {
+            background: #f4f4f4;
+        }
+
+        /* Products */
+        .products {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 40px;
+        }
+
+        .card {
+            background: white;
+            padding: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+            transition: 0.3s;
+            text-align: center;
+        }
+
+        .card:hover {
+            transform: translateY(-10px);
+        }
+
+        .card img {
+            width: 100%;
+            height: 250px;
+            object-fit: contain;
+            margin-bottom: 20px;
+        }
+
+        .card h3 {
+            font-size: 22px;
+            margin-bottom: 10px;
+            font-weight: 700;
+        }
+
+        /* Footer */
+        footer {
+            background: #0A1F3D;
+            color: white;
+            padding: 60px 80px;
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">
+        <img src="images/ramex_logo.jpeg" alt="RAMEX">
+    </div>
+    <nav>
+        <a href="#home">Басты бет</a>
+        <a href="#products">Өнімдер</a>
+        <a href="https://ramex-web.github.io/RAMEX.web/">Компания</a> 
+        <a href="#contact">Байланыс</a>
+    </nav>
+</header>
+
+<section class="hero" id="home">
+    <h1>Сенімді құрылыс шешімдері</h1>
+    <p>25 жыл тәжірибе • 200+ жоба • Кеңейтілген кепілдік</p>
+    <a href="#contact" class="btn">КОММЕРЦИЯЛЫҚ ҰСЫНЫС АЛУ</a>
+</section>
+
+<section class="section">
+    <h2>RAMEX туралы</h2>
+    <p>RAMEX — жоғары сапалы құрылыс қоспаларын өндіруші компания. 
+    Біздің өнімдер Қазақстан климатына бейімделген және халықаралық стандарттарға толық сәйкес келеді.</p>
+    <img src="images/247220734.jpg" alt="RAMEX өндірісі" class="about-img">
+</section>
+
+<section class="section gray" id="products">
+    <h2>Өнімдер</h2>
+    <div class="products">
+
+        <div class="card">
+            <img src="images/sd-125.jpeg" alt="Ramex SD 125">
+            <h3>Ramex SD 125</h3>
+            <p>Фактуралы минералды сәндік сылақ</p>
+        </div>
+
+        <div class="card">
+            <img src="images/ct-20-block.jpeg" alt="Ramex CT 20 block">
+            <h3>Ramex CT 20 block</h3>
+            <p>Блоктарға арналған желім</p>
+        </div>
+
+        <div class="card">
+            <img src="images/ramex_st10.jpeg" alt="Ramex ST10">
+            <h3>Ramex ST10</h3>
+            <p>Клей для плитки</p>
+        </div>
+
+        <div class="card">
+            <img src="images/ramex_rm180.jpeg" alt="Ramex RM180">
+            <h3>Ramex RM180</h3>
+            <p>Цементная смесь</p>
+        </div>
+
+        <div class="card">
+            <img src="images/ramex_rm190.jpeg" alt="Ramex RM190">
+            <h3>Ramex RM190</h3>
+            <p>Наливной пол</p>
+        </div>
+
+        <div class="card">
+            <img src="images/ramex_sd35.jpeg" alt="Ramex SD35">
+            <h3>Ramex SD35</h3>
+            <p>Штукатурка</p>
+        </div>
+
+    </div>
+</section>
+
+<footer id="contact">
+    <h3>Байланыс</h3>
+    <p>Алматы қ., 2-шағын аудан, 28а</p>
+    <p>+7 707 675 27 89</p>
+    <p>info@skramex.kz</p>
+</footer>
+
+</body>
+</html>
